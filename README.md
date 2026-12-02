@@ -1,46 +1,39 @@
-# Total Plumbing Supplies · B2Bware demo
+# Total Plumbing Supplies — B2Bware demo
 
-Ovaj paket je samostalan demo samo za **Total Plumbing Supplies**. Početna stranica odmah otvara ovu firmu. Nema birača firmi niti podešavanja parametara u adresi.
+Ovo je NOVA verzija u istom ABM šablonu kao prethodna grupa (Glaces Alba / Missault).
 
-## GitHub Pages
+## Kako da postaviš na GitHub
 
-1. Raspakuj ovaj ZIP.
-2. U zaseban GitHub repozitorijum ubaci njegov sadržaj: `index.html`, `app.js`, `data.js`, `styles.css`, `.nojekyll` i folder `assets`. `index.html` treba da bude u korenu repozitorijuma.
-3. U **Settings → Pages** izaberi **Deploy from a branch**, granu `main` i folder `/(root)`, pa **Save**.
-4. Otvori objavljeni link. Odmah se prikazuje **Total Plumbing Supplies**.
+1. Raspakuj ovaj ZIP na svom računaru.
+2. Otvori GitHub repozitorijum za **Total Plumbing Supplies**.
+3. Klikni **Add file → Upload files** i ubaci sve fajlove iz raspakovanog foldera, tako da `index.html` bude u korenu repozitorijuma.
+4. Klikni **Commit changes**.
+5. U **Settings → Pages** izaberi svoju glavnu granu i **/(root)**, pa **Save**.
+6. Otvori Pages link koji GitHub prikaže. Posle izmene uradi hard refresh (Ctrl+Shift+R / Cmd+Shift+R).
 
-U repozitorijum ide sadržaj raspakovanog ZIP-a, ne sam ZIP. Nema build koraka, API ključa niti posebnog servera za objavljeni sajt.
+Ako već imaš stari demo u tom repozitorijumu: zameni fajlove iz ovog ZIP-a. Glavni portal više ne koristi stari app.js, data.js, styles.css ili assets folder.
 
-## Predlog kratkog prikaza
+**Najvažnije:** dizajn, katalog, logotip, fotografije, portal i administracija ugrađeni su u `index.html`. Portal će prikazati sve proizvode i slike i ako prvo uploaduješ samo taj fajl. Za učitavanje PDF-a dodaj i `pdf.mjs` i `pdf.worker.mjs` pored njega.
 
-1. **Product catalogue** — ogledni asortiman, cene, jedinice pakovanja, raspoložive količine i favoriti. Klik na proizvod otvara specifikaciju i količinske cene.
-2. **Basket** — dodaj proizvode, proveri količine, upiši PO referencu, izaberi isporuku/preuzimanje i kreiraj oglednu porudžbinu.
-3. **My orders** — otvori porudžbinu ili ponovi prethodnu preko **Repeat order**.
-4. **Email & PDF orders** — klikni **Prepare order lines**, odaberi proizvod za spornu stavku, potvrdi pregled i klikni **Approve & prepare ERP order**.
-5. **Order desk** — klikni **Simulate ERP handover** da prikažeš naredni korak odobrene porudžbine.
+## Prijava
 
-Za firmu koja već ima online prodavnicu ili portal počni od **Email & PDF orders** i razgovora o porudžbinama koje stižu izvan tog kanala. Ovaj prototip nije tvrdnja da firma nema postojeći portal.
+- Username: **demo**
+- Password: **B2Bware2026**
+- Oba polja su već popunjena.
+- Administracija: meni korisnika → **Explore admin view**, ili otvori `index.html?view=admin`.
 
-## PDF i CSV primeri
+## Šta možeš da pokažeš
 
-U **Email & PDF orders** preuzmi **Sample purchase order PDF**, zatim ga izaberi preko **Open a local document** i klikni **Prepare order lines**. Isti primer se nalazi u `assets/docs/total-order.pdf`.
+- 13 proizvoda sa pravim fotografijama iz javnih kataloga / asortimana.
+- Pretraga, kategorije, cene, pakovanja i dodavanje u korpu.
+- Promena količina, demo poručivanje, pregled i ponavljanje porudžbina.
+- Brzo poručivanje preko šifre i CSV fajla.
+- Email & PDF: primer mejla, učitavanje PDF/TXT/CSV/EML, prepoznavanje poznatih šifara, ručno rešavanje nepoznate stavke i obavezna potvrda.
+- `sample-order.pdf` namerno ima jednu nepoznatu stavku da pokažeš korak provere.
+- Admin: narudžbine, katalog sa slikama, kupac, fakture, promena statusa i simulacija ERP prenosa.
 
-PDF tekst se zaista čita u pregledaču. Podržan je tekstualni PDF, kao i jednostavan CSV/TXT/EML. Skenirani PDF zahteva OCR i nije podržan. **Quick order** ima primer CSV-a i uvoz šifri sa količinama.
+## Napomene za demonstraciju
 
-## Lokalno pokretanje
+Sve narudžbine, cene, stanja, kupac i ERP reference su primeri, sačuvani samo u tom pregledaču. Nema pravog ERP-a, plaćanja, AI servisa ili slanja mejlova. PDF mora da sadrži tekst (skenirani PDF zahteva OCR). PDF obrada radi preko GitHub Pages / lokalnog web servera; glavni portal možeš otvoriti i direktno dvoklikom na index.html.
 
-Za PDF funkciju koristi GitHub Pages ili lokalni HTTP server. Dvoklik na HTML može biti dovoljan za pregled portala, ali pregledač može blokirati PDF modul na `file://` adresi.
-
-```bash
-python3 -m http.server 8000
-```
-
-Zatim otvori `http://localhost:8000`.
-
-## Opseg
-
-Katalog, korpa, favoriti, nalog, istorija, ponovljene porudžbine, ogledne fakture, CSV unos i pregled izdvojenih stavki rade lokalno. Ispravke prepoznavanja šifri pamte se u ovom pregledaču. Ne koristi se AI servis, pa nema potrošnje AI tokena.
-
-ERP predaja i kreditno odobravanje su simulacije. Nema stvarnog ERP priključka, slanja porudžbina ili mejlova, naplate, rezervisanja stvarnog lagera ili korisničke autentikacije. Proizvodi, cene, uslovi, porezi, dostupnost i podaci kupca su ogledni. Ne unositi stvarne ili osetljive podatke. **Reset this demo** vraća početne podatke ove firme.
-
-Izmene se rade u `data.js`, `app.js` i `styles.css`. Brend materijali i njihovi izvori navedeni su u `ASSET_SOURCES.md`. Prava na njih ostaju njihovim vlasnicima. PDF.js licenca je u `assets/vendor/PDFJS-LICENSE.txt`.
+Za novu demonstraciju u čistom stanju koristi privatni prozor pregledača. Za izvore fotografija i proizvoda pogledaj SOURCES.md. Independent B2Bware concept. Public range photographs show product-family examples; exact models and specifications need confirmation. Prices, pack formats, stock, buyer and orders are illustrative.
